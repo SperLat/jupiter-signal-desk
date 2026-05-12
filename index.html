@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jupiter Signal Desk</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="masthead">
+        <div>
+          <h1>Jupiter Signal Desk</h1>
+          <p>Combines Jupiter Tokens V2 and Price V3 data into human-reviewed Trigger order plans.</p>
+        </div>
+        <button id="refreshButton" type="button">Refresh</button>
+      </header>
+
+      <section class="status-strip" aria-live="polite">
+        <div>
+          <span>Generated</span>
+          <strong id="generatedAt">Waiting for data</strong>
+        </div>
+        <div>
+          <span>Source</span>
+          <strong id="sourceBaseUrl">Jupiter lite API</strong>
+        </div>
+        <div>
+          <span>Execution</span>
+          <strong>Plans only</strong>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <div class="signal-panel">
+          <div class="section-head">
+            <h2>Market Signals</h2>
+            <p>Ranked by liquidity, holders, organic score hints, and 24h motion.</p>
+          </div>
+          <div id="signals" class="signal-list"></div>
+        </div>
+
+        <aside class="plan-panel">
+          <div class="section-head">
+            <h2>Trigger Plan</h2>
+            <p>Copy the selected plan into Jupiter after wallet review.</p>
+          </div>
+          <div id="plan" class="plan-card"></div>
+        </aside>
+      </section>
+
+      <section class="watchlist">
+        <div class="section-head">
+          <h2>Reference Prices</h2>
+          <p>SOL, JUP, USDC, BONK, USDT from Price V3.</p>
+        </div>
+        <div id="watchlist" class="watch-grid"></div>
+      </section>
+    </main>
+
+    <template id="signalTemplate">
+      <button class="signal-row" type="button">
+        <span class="token-mark"></span>
+        <span class="token-main">
+          <strong class="token-symbol"></strong>
+          <small class="token-name"></small>
+        </span>
+        <span class="token-price"></span>
+        <span class="token-change"></span>
+        <span class="token-score"></span>
+      </button>
+    </template>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
