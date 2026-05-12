@@ -1,0 +1,20 @@
+{
+  "name": "jupiter-signal-desk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A Jupiter API-powered signal desk that turns token and price data into non-custodial trigger-order plans.",
+  "scripts": {
+    "start": "node server.mjs",
+    "scan": "node --use-system-ca scripts/scan.mjs",
+    "check": "node --use-system-ca scripts/scan.mjs --json"
+  },
+  "keywords": [
+    "jupiter",
+    "solana",
+    "tokens",
+    "price",
+    "trigger-orders"
+  ],
+  "license": "MIT"
+}
